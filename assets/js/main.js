@@ -6,7 +6,8 @@ function makeSecretCode() {
     for (let i = 0; i < 4; i++) {
         secretCode.push(Math.floor(Math.random() * 10)); // tilfældige tal 0-9
     }
-    console.log("Hemmeligt kodeord (snyd): " + secretCode.join(""));
+    // Kontrol og genvej til kode.
+    console.log("Hemmeligt kodeord: " + secretCode.join(""));
 }
 
 // Funktion til at evaluere brugerens gæt
@@ -17,11 +18,11 @@ function evaluateGuess(guess) {
 
 
     // --- KOPI AF DEN HEMMELIGE KODE OG BRUGERENS GÆT. ---
-    // (Kopi af secretCode og guess – ikke en reference til det samme array. (spread-operator))
+    // (Kopi af secretCode og guess – ikke en reference til det samme array.)
     let codeCopy = [...secretCode];
     let guessCopy = [...guess];
 
-    // --- TRIN 1: Find cifre på den rigtige plads ---
+    // --- Find cifre på den rigtige plads ---
     for (let i = 0; i < 4; i++) {
         if (guessCopy[i] === codeCopy[i]) {
             correctGuess++;
@@ -29,7 +30,7 @@ function evaluateGuess(guess) {
         }
     }
 
-    // --- TRIN 2: Find cifre på den forkerte plads ---
+    // --- Find cifre på den forkerte plads ---
     for (let i = 0; i < 4; i++) {
         if (guessCopy[i] !== null) {
             for (let j = 0; j < 4; j++) {
@@ -60,7 +61,7 @@ function testGuess() {
         let value = guess[i];
 
         // Tjek om input er et enkelt ciffer mellem 0 og 9, samt om det er et tal eller om feltet er tomt. Return stopper hele funktionen. 
-        if (value === "" || isNaN(value) || value < 0 || value > 9) {
+        if (value === "" || isNaN(value) || value < 0 && value > 9) {
             document.querySelector("#error").innerText = "Alle felter skal indeholde præcis ét ciffer (0-9)!";
             document.querySelector("#output").innerText = "";
             return;
